@@ -1,0 +1,38 @@
+import java.util.*;
+public class decitobinconvert
+{
+    public static int bin(int a){
+        int ind=1;
+        while(a!=1){
+            a=a/2;
+            ind++;
+        }
+        return ind;
+    }
+	public static void main(String[] args) {
+		Scanner x=new Scanner(System.in);
+		int a=x.nextInt();
+		int t=a,pos=1,ans=0;
+		int size=bin(a);
+		//System.out.println(size);
+		int arr[]=new int[size];
+		for(int i=size-1;i>=0;i--){
+		    arr[i]=t%2;
+		    t=t/2;
+		}
+		for(int i=0;i<size;i++){
+		    if(arr[i]==0)
+		    arr[i]=1;
+		    else
+		    arr[i]=0;
+		}
+		for(int i=size-1;i>=0;i--){
+		    ans+=arr[i]*pos;
+		    pos=pos<<1;
+		}
+		for(int i:arr){
+		    System.out.print(i);
+		}
+		System.out.println("\n"+ans);
+	}
+}
