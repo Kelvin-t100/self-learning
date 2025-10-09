@@ -1,0 +1,68 @@
+import java.util.*;
+public class Main
+{
+    static class node{
+        int value;
+        node next;
+         node(int v,node n){
+             value=v;
+             next=n;
+         }}
+         node head;
+         node tail;
+         node prev;
+         void first(int v){
+             if(head==null){
+                 head=new node(v,head);
+                 tail=head;
+                 tail.next=head;
+                 return;
+             }
+             head=new node(v,head);
+             tail.next=head;
+         }
+         
+         void josehp(int r){
+            //  if(head==null){
+            //      head=new node(r,null);
+            //      tail=new node(r,null);
+            //      return;
+            //  }
+             while(head!=tail){
+                 node t=head;
+                 prev=null;
+                 for(int i=0;i<r-1;i++){
+                      prev=t;
+                      t=t.next;
+                 }
+                 //prev.next=t.next;
+               // System.out.print(t.next.value);
+                 System.out.print("killed  "+t.value);
+                 head=t.next;
+                 t.next=t.next.next;
+                 
+                prev.next=head;
+                 tail=prev;
+                 
+                 System.out.println(" head"+head.value+"  tail"+tail.value +" prefv"+prev.next.value);
+                 //prev=tail;
+             }
+         }
+    void dis(){
+        node t=head;
+      System.out.println((tail==head) ? head.value : -99 );
+      }
+    
+	public static void main(String[] args) {
+	Scanner x=new Scanner(System.in);
+	Main add=new Main();
+
+	int a=x.nextInt();
+	int b=x.nextInt();
+	for(int i=a;i>0;i--){
+	    add.first(i);
+	}
+	add.josehp(b);
+	add.dis();
+	}
+}
