@@ -1,0 +1,45 @@
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner x=new Scanner(System.in);
+		Stack<Character> stc=new Stack<>();
+		String a=x.nextLine();
+		for(int i=0;i<a.length();i++){
+		    stc.push(a.charAt(i));
+		}
+	   for(int i=0;i<stc.size();i++){
+	       if(stc.get(i)=='(' ||stc.get(i)=='<'|| stc.get(i)=='{'||stc.get(i)=='['){
+	          // i++;
+	           System.out.println(i+"->");
+	          
+	       }
+	       else{
+	           
+	           if(stc.get(i)==')'&&stc.get(i-1)=='('){
+	               System.out.println(stc.get(i)+" "+stc.get(i-1));
+	           stc.remove(i);stc.remove(i-1);i-=2;}
+	           
+	           else if(stc.get(i)=='>'&&stc.get(i-1)=='<'){
+	           System.out.println(stc.get(i)+" "+stc.get(i-1));
+	           stc.remove(i);stc.remove(i-1);i-=2;}
+	           
+	             else if(stc.get(i)=='}'&&stc.get(i-1)=='{'){
+	              System.out.println(stc.get(i)+" "+stc.get(i-1));
+	              stc.remove(i);stc.remove(i-1);i-=2;
+	                // System.out.println(stc+"->");
+	             }
+	        
+	             else if(stc.get(i)==']'&&stc.get(i-1)=='['){
+	                  System.out.println(stc.get(i)+" "+stc.get(i-1));
+	           stc.remove(i);stc.remove(i-1);i-=2;}
+	       }}
+	       
+	       System.out.println(stc);
+	       if(stc.isEmpty()){
+	           System.out.println("balanced");
+	       }else
+	       System.out.println("unbalanced");
+	   
+	}
+}
